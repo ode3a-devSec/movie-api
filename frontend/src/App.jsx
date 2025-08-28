@@ -1,16 +1,27 @@
-import './App.css'
+
+import './css/App.css'
 import Home from './pages/Home';
+import Favorite from './pages/Favorites';
+import { Route, Routes } from 'react-router-dom';
+import NavBar from './components/Navbar';
 
 function App() {
-  const movieNumber = 1;
+
 
   return (
-    <>
-      <Home />
-    </>
+    <div>
+      <NavBar />
+
+      <main className='main-content'>
+        <Routes>
+          <Route path='/' element={<Home />} />
+          <Route path='/favorites' element={<Favorite />} />
+        </Routes>
+      </main >
+    </div>
   )
 }
 
 
 
-export default App
+export default App;
